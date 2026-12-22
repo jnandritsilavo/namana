@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Namana : ton assistant personnel</title>
+  <meta name="description" content="Un assistant en discussion qui garde tes tâches, te les rappelle et écoute tes soucis. Tout reste sur ton appareil.">
+  <meta name="theme-color" content="#2f5d50">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Écran de verrouillage (quand un code secret est choisi) -->
+  <div class="verrou" id="verrou" hidden>
+    <form class="verrou-carte" id="form-verrou" autocomplete="off">
+      <img src="icone.svg" alt="" width="64" height="64">
+      <h1>Namana</h1>
+      <p>Tes notes sont protégées par ton code secret.</p>
+      <label for="code-verrou" class="visuellement-cache">Code secret</label>
+      <input type="password" id="code-verrou" placeholder="Code secret" autocomplete="current-password" required>
+      <button type="submit" class="principal" id="bouton-ouvrir">Ouvrir</button>
+      <p class="message erreur" id="message-verrou" role="alert"></p>
+      <details class="oubli">
+        <summary>Code oublié ?</summary>
+        <p>Sans le code, personne ne peut relire tes notes, pas même moi. Tu peux seulement tout effacer et repartir de zéro.</p>
+        <button type="button" class="danger" id="bouton-effacer-verrou">Tout effacer</button>
+      </details>
+    </form>
+  </div>
+
+  <div class="appli" id="appli" hidden>
+    <header class="entete">
+      <div class="marque">
+        <img src="icone.svg" alt="" width="32" height="32">
+        <div>
+          <h1>Namana</h1>
+          <p class="sous-titre">Ton assistant personnel. Tout reste sur ton appareil.</p>
+        </div>
+      </div>
+      <nav class="onglets" role="tablist" aria-label="Sections">
+        <button role="tab" id="onglet-discussion" aria-controls="vue-discussion" aria-selected="true">Discussion</button>
+        <button role="tab" id="onglet-taches" aria-controls="vue-taches" aria-selected="false">Tâches <span class="pastille" id="pastille-taches" hidden></span></button>
+        <button role="tab" id="onglet-carnet" aria-controls="vue-carnet" aria-selected="false">Soucis et journal</button>
+        <button role="tab" id="onglet-reglages" aria-controls="vue-reglages" aria-selected="false">Réglages</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Discussion -->
+      <section class="vue vue-discussion" id="vue-discussion" role="tabpanel" aria-labelledby="onglet-discussion">
+        <ol class="fil" id="fil" aria-live="polite" aria-label="Discussion"></ol>
+        <div class="raccourcis" aria-label="Raccourcis">
+          <button type="button" data-dire="Mes tâches">Mes tâches</button>
+          <button type="button" data-dire="Mes soucis">Mes soucis</button>
+          <button type="button" data-dire="Mon journal">Mon journal</button>
+          <button type="button" data-dire="Aide">Aide</button>
+        </div>
+        <form class="saisie" id="form-saisie" autocomplete="off">
+          <label for="champ-message" class="visuellement-cache">Ton message</label>
+          <textarea id="champ-message" rows="1" placeholder="Écris ici… par ex. « Rappelle-moi d'appeler Haja demain à 9h »" enterkeyhint="send"></textarea>
+          <button type="submit" class="principal" aria-label="Envoyer">Envoyer</button>
+        </form>
+      </section>
+
+      <!-- Tâches -->
+      <section class="vue" id="vue-taches" role="tabpanel" aria-labelledby="onglet-taches" hidden>
+        <div class="carte">
+          <h2>Mes tâches</h2>
+          <p class="aide-texte">Ajoute une tâche en l'écrivant dans la discussion. « Agenda » l'ajoute à l'agenda de ton téléphone pour un rappel même quand Namana est fermé.</p>
+          <div id="liste-taches"></div>
+          <details class="faites">
+            <summary>Tâches faites</summary>
+            <ul class="liste" id="liste-faites"></ul>
+          </details>
+        </div>
+      </section>
+
+      <!-- Soucis et journal -->
+      <section class="vue" id="vue-carnet" role="tabpanel" aria-labelledby="onglet-carnet" hidden>
+        <div class="carte">
+          <h2>Mes soucis</h2>
+          <ul class="liste" id="liste-soucis"></ul>
+          <details class="faites">
+            <summary>Soucis réglés</summary>
+            <ul class="liste" id="liste-regles"></ul>
+          </details>
+        </div>
+        <div class="carte">
+          <h2>Mon journal</h2>
+          <ul class="liste" id="liste-journal"></ul>
+        </div>
+        <div class="carte urgence">
+          <h2>Si ça va vraiment mal</h2>
+          <p>Si tu penses à te faire du mal, appelle tout de suite les urgences ou va aux urgences les plus proches, et demande à quelqu'un de confiance de venir près de toi. Namana n'est qu'une appli : une personne peut t'aider bien mieux.</p>
+        </div>
+      </section>
+
+      <!-- Réglages -->
+      <section class="vue" id="vue-reglages" role="tabpanel" aria-labelledby="onglet-reglages" hidden>
+        <div class="carte">
+          <h2>Où sont tes données ?</h2>
+          <p>Tout ce que tu écris est gardé <strong>dans ce navigateur, sur cet appareil</strong>. Rien n'est envoyé sur Internet : la page n'a même pas le droit de se connecter à un serveur. Personne d'autre ne peut le lire, sauf quelqu'un qui utilise cet appareil et ce navigateur.</p>
+          <p>Pour protéger tes notes si quelqu'un d'autre prend ton téléphone, choisis un code secret : tout est alors chiffré, et il faut le code pour l'ouvrir.</p>
+          <p>Si tu effaces les données du navigateur, ou si tu changes de téléphone, tes notes partent avec. Fais une sauvegarde de temps en temps.</p>
+        </div>
+
+        <div class="carte">
+          <h2>Code secret</h2>
+          <p id="etat-code"></p>
+          <form class="ligne-form" id="form-code" autocomplete="off">
+            <label for="nouveau-code" class="visuellement-cache">Nouveau code</label>
+            <input type="password" id="nouveau-code" placeholder="Nouveau code (6 caractères ou plus)" minlength="6" autocomplete="new-password" required>
+            <label for="nouveau-code-2" class="visuellement-cache">Répète le code</label>
+            <input type="password" id="nouveau-code-2" placeholder="Répète le code" autocomplete="new-password" required>
+            <button type="submit" class="principal" id="bouton-code">Choisir ce code</button>
+          </form>
+          <div class="boutons">
+            <button type="button" id="bouton-verrouiller" hidden>Verrouiller maintenant</button>
+            <button type="button" id="bouton-retirer-code" hidden>Retirer le code</button>
+          </div>
+          <p class="aide-texte">Si tu oublies ton code, tes notes ne pourront plus être ouvertes. Note-le quelque part de sûr.</p>
+          <p class="message" id="message-code" role="status"></p>
+        </div>
+
+        <div class="carte">
+          <h2>Rappels</h2>
+          <p id="etat-notifications"></p>
+          <div class="boutons">
+            <button type="button" id="bouton-notifications">Activer les notifications</button>
+          </div>
+          <label class="choix"><input type="checkbox" id="notif-discretes"> Notifications discrètes : afficher « Tu as un rappel » au lieu du texte de la tâche (utile si d'autres voient ton écran)</label>
+          <p class="aide-texte">Le navigateur montre les rappels quand Namana est ouvert, ou encore en arrière-plan. Quand Namana est fermé, rien ne peut sonner sans serveur : pour un rappel sûr, utilise le bouton « Agenda » d'une tâche. Avec un code secret, les rappels reprennent dès que tu ouvres Namana.</p>
+        </div>
+
+        <div class="carte">
+          <h2>Sauvegarde</h2>
+          <p class="aide-texte">Le fichier de sauvegarde est chiffré avec ton code si tu en as un. Sans code, il est lisible par quiconque l'ouvre : garde-le en lieu sûr.</p>
+          <div class="boutons">
+            <button type="button" id="bouton-exporter">Télécharger une sauvegarde</button>
+            <label class="bouton" for="fichier-import">Restaurer une sauvegarde</label>
+            <input type="file" id="fichier-import" accept=".json,application/json" class="visuellement-cache">
+          </div>
+          <p class="message" id="message-sauvegarde" role="status"></p>
+        </div>
+
+        <div class="carte">
+          <h2>Effacer</h2>
+          <div class="boutons">
+            <button type="button" id="bouton-effacer-discussion">Effacer la discussion</button>
+            <button type="button" class="danger" id="bouton-tout-effacer">Tout effacer</button>
+          </div>
+          <p class="aide-texte">« Effacer la discussion » garde tes tâches, tes soucis et ton journal.</p>
+        </div>
+
+        <p class="pied">Namana <span id="version"></span>. Logiciel libre (licence MIT). Fonctionne sans connexion.</p>
+      </section>
+    </main>
+  </div>
+
+  <noscript><p class="noscript">Namana a besoin de JavaScript pour fonctionner.</p></noscript>
+  <script src="namana.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

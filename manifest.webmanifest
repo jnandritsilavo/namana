@@ -1,0 +1,16 @@
+{
+  "name": "Namana : assistant personnel",
+  "short_name": "Namana",
+  "description": "Un assistant en discussion qui garde tes tâches, te les rappelle et écoute tes soucis. Tout reste sur ton appareil.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f2",
+  "theme_color": "#2f5d50",
+  "icons": [
+    { "src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

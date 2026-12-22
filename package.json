@@ -1,0 +1,36 @@
+{
+  "name": "namana",
+  "version": "1.0.0",
+  "description": "Assistant personnel en discussion, qui garde tes tâches, tes rappels et tes soucis sur ton appareil, sans rien envoyer sur Internet. A private chat assistant for tasks, reminders and worries, in the browser.",
+  "main": "namana.js",
+  "files": [
+    "namana.js"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "assistant personnel",
+    "rappels",
+    "tâches",
+    "journal",
+    "chatbot",
+    "hors ligne",
+    "offline",
+    "vie privée",
+    "malagasy",
+    "Madagascar"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jnandritsilavo/namana.git"
+  },
+  "homepage": "https://github.com/jnandritsilavo/namana#readme",
+  "bugs": {
+    "url": "https://github.com/jnandritsilavo/namana/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
